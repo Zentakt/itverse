@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if request.path == '/' %}
+  <section class="itverse-hero">
+    <div class="container">
+      <h1 class="display-5 text-uppercase glitch-strong" data-glitch="IT VERSE — A GLITCH IN REALITY">IT VERSE — A GLITCH IN REALITY</h1>
+      <p class="lead mt-3">Reality is compromised. A system reboot is imminent. Choose your Protocol and stabilize the mainframe.</p>
+      <div class="mt-4 row g-4 justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card electric-border eb-python cyberpunk-card">
+            <div class="eb-layers">
+              <div class="eb-stroke"></div>
+              <div class="eb-glow-1"></div>
+              <div class="eb-glow-2"></div>
+              <div class="eb-background-glow"></div>
+            </div>
+            <div class="eb-content card-body d-flex flex-column text-center">
+              <h5 class="card-title mb-2 fw-bold">Metamorphic Python</h5>
+              <p class="card-text text-muted mt-auto">Adaptive logic. Precise execution.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card electric-border eb-ruby cyberpunk-card">
+            <div class="eb-layers">
+              <div class="eb-stroke"></div>
+              <div class="eb-glow-1"></div>
+              <div class="eb-glow-2"></div>
+              <div class="eb-background-glow"></div>
+            </div>
+            <div class="eb-content card-body d-flex flex-column text-center">
+              <h5 class="card-title mb-2 fw-bold">Magnificent Ruby</h5>
+              <p class="card-text text-muted mt-auto">Elegant structure. Unbreakable craft.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card electric-border eb-java cyberpunk-card">
+            <div class="eb-layers">
+              <div class="eb-stroke"></div>
+              <div class="eb-glow-1"></div>
+              <div class="eb-glow-2"></div>
+              <div class="eb-background-glow"></div>
+            </div>
+            <div class="eb-content card-body d-flex flex-column text-center">
+              <h5 class="card-title mb-2 fw-bold">Java the Explorer</h5>
+              <p class="card-text text-muted mt-auto">Run anywhere. Conquer every platform.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card electric-border eb-ajax cyberpunk-card">
+            <div class="eb-layers">
+              <div class="eb-stroke"></div>
+              <div class="eb-glow-1"></div>
+              <div class="eb-glow-2"></div>
+              <div class="eb-background-glow"></div>
+            </div>
+            <div class="eb-content card-body d-flex flex-column text-center">
+              <h5 class="card-title mb-2 fw-bold">Exuberant AJAX</h5>
+              <p class="card-text text-muted mt-auto">Lightning-speed. Dynamic results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <a href="{{ url_for('challenges.listing') }}" class="btn btn-primary btn-lg me-2">Enter Challenges</a>
+        <a href="{{ url_for('scoreboard.listing') }}" class="btn btn-outline-primary btn-lg">View Scoreboard</a>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="container py-4">
+    {{ content | safe }}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}

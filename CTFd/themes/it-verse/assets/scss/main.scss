@@ -1,0 +1,171 @@
+@use "bootstrap/scss/bootstrap" as * with (
+  $primary: #7c3aed, // violet-600
+  $secondary: #a78bfa, // violet-300
+  $success: #22c55e,
+  $danger: #ef4444,
+  $warning: #f59e0b,
+  $light: #f5f3ff, // violet-50
+  $dark: #0f0b1f,
+  $body-bg: #0b0917,
+  $body-color: #e9e7ff,
+  $link-color: #c4b5fd,
+  $link-hover-color: #a78bfa,
+  $info: #5c728f,
+  $enable-rounded: true,
+  $border-radius: .5rem
+);
+
+@use "includes/components/table";
+@use "includes/components/jumbotron";
+@use "includes/components/challenge";
+@use "includes/components/sticky-footer";
+@use "includes/components/graphs";
+
+@use "includes/utils/fonts";
+@use "includes/utils/opacity";
+@use "includes/utils/min-height";
+@use "includes/utils/cursors";
+@use "includes/utils/lolight";
+
+@use "includes/icons/award-icons";
+@use "includes/icons/flag-icons";
+
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+blockquote {
+  border-left: 4px solid $secondary;
+  padding-left: 15px;
+}
+
+input,
+select {
+  padding: 0.6rem !important;
+  height: auto !important;
+}
+
+.fa-spin.spinner {
+  text-align: center;
+  opacity: 0.5;
+}
+
+.badge-notification {
+  vertical-align: top;
+  margin-left: -1.5em;
+  font-size: 50%;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e");
+  background-size: 8px 10px;
+}
+
+// IT VERSE: A GLITCH IN REALITY – theme layer
+.navbar-itverse {
+  background: linear-gradient(90deg, rgba(29, 13, 52, .95) 0%, rgba(54, 24, 110, .95) 50%, rgba(29, 13, 52, .95) 100%);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(167, 139, 250, .24);
+}
+
+.itverse-hero {
+  position: relative;
+  padding: 6rem 0 3rem 0;
+  background: radial-gradient(1200px 600px at 10% 0%, rgba(124, 58, 237, .25) 0%, rgba(124, 58, 237, 0) 60%),
+              radial-gradient(1200px 600px at 90% 0%, rgba(167, 139, 250, .2) 0%, rgba(167, 139, 250, 0) 60%),
+              linear-gradient(180deg, rgba(15, 11, 31, 1) 0%, rgba(11, 9, 23, 1) 100%);
+  color: $light;
+  border-bottom: 1px solid rgba(167, 139, 250, .2);
+}
+
+.itverse-hero h1 {
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px rgba(167, 139, 250, .45);
+}
+
+.itverse-hero .lead {
+  color: mix($light, $secondary, 60%);
+}
+
+// Subtle, eye-safe glitch accent for headings
+@keyframes itverse-glitch-shadow {
+  0% { text-shadow: 1px 0 rgba(167,139,250,.25), -1px 0 rgba(124,58,237,.25); }
+  50% { text-shadow: 0 1px rgba(167,139,250,.25), 0 -1px rgba(124,58,237,.25); }
+  100% { text-shadow: 1px 0 rgba(167,139,250,.25), -1px 0 rgba(124,58,237,.25); }
+}
+
+.glitch-soft {
+  animation: itverse-glitch-shadow 4s ease-in-out infinite;
+}
+
+// Cards and panels
+.card {
+  background: rgba(22, 17, 40, .85);
+  border: 1px solid rgba(167, 139, 250, .18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+.card .card-header {
+  background: rgba(29, 13, 52, .65);
+  border-bottom: 1px solid rgba(167, 139, 250, .18);
+}
+
+// Buttons
+.btn-primary {
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .35);
+}
+
+.btn-outline-primary {
+  border-color: rgba(167, 139, 250, .6);
+  color: $light;
+}
+
+.btn-outline-primary:hover {
+  background: rgba(124, 58, 237, .15);
+  border-color: $primary;
+}
+
+// Inputs
+input.form-control, textarea.form-control, select.form-select {
+  background-color: rgba(18, 14, 34, .95);
+  border-color: rgba(167, 139, 250, .25);
+  color: $light;
+}
+
+input.form-control:focus, textarea.form-control:focus, select.form-select:focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 .20rem rgba(124, 58, 237, .25);
+}
+
+// Links with clear focus indicators
+a:focus {
+  outline: 3px solid rgba(124, 58, 237, .6);
+  outline-offset: 2px;
+}
+
+// Tables
+table.table {
+  color: $light;
+}
+
+table.table thead {
+  background: rgba(29, 13, 52, .65);
+}
+
+// Challenge badges
+.badge.bg-primary {
+  background-color: rgba(124, 58, 237, 1) !important;
+}
+
+// Footer
+.footer {
+  background: linear-gradient(180deg, rgba(15, 11, 31, 1) 0%, rgba(11, 9, 23, 1) 100%);
+  border-top: 1px solid rgba(167, 139, 250, .18);
+}
